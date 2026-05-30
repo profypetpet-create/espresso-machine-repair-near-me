@@ -1,406 +1,231 @@
-// ============================================================
-//  One Repair Solutions — Cloudflare Worker
-//  Routes:
-//    GET /          → serves index.html
-//    GET /style.css → serves style.css
-// ============================================================
-
-const CSS = `/* =========================================================
-   ONE REPAIR SOLUTIONS — style.css
-   Aesthetic: Industrial-warm editorial. Deep charcoal +
-   burnt amber + cream. Playfair Display / DM Sans.
-   ========================================================= */
-
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-:root {
-  --c-bg:        #0f0e0c;
-  --c-surface:   #1a1916;
-  --c-surface2:  #252320;
-  --c-border:    #2e2c28;
-  --c-amber:     #e8994a;
-  --c-amber-lt:  #f5ba79;
-  --c-cream:     #f0ead8;
-  --c-cream-dim: #b8b09a;
-  --c-white:     #ffffff;
-  --c-red:       #d94f3b;
-
-  --ff-display: 'Playfair Display', Georgia, serif;
-  --ff-body:    'DM Sans', sans-serif;
-
-  --radius-sm: 6px;
-  --radius-md: 12px;
-  --radius-lg: 20px;
-
-  --max-w: 900px;
-  --max-w-wide: 1200px;
-}
-
-html { scroll-behavior: smooth; }
-
-body {
-  background: var(--c-bg);
-  color: var(--c-cream);
-  font-family: var(--ff-body);
-  font-weight: 300;
-  font-size: 17px;
-  line-height: 1.85;
-  -webkit-font-smoothing: antialiased;
-}
-
-a { color: inherit; text-decoration: none; }
-
-/* ── HERO ── */
-.hero {
-  position: relative;
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  background:
-    radial-gradient(ellipse 120% 80% at 70% 30%, rgba(232,153,74,0.12) 0%, transparent 60%),
-    radial-gradient(ellipse 80% 60% at 10% 80%, rgba(217,79,59,0.08) 0%, transparent 50%),
-    var(--c-bg);
-  padding: 80px 24px;
-}
-
-.hero__noise {
-  position: absolute;
-  inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
-  background-size: 200px;
-  pointer-events: none;
-  opacity: 0.5;
-}
-
-.hero__inner {
-  position: relative;
-  z-index: 1;
-  text-align: center;
-  max-width: 680px;
-  animation: fadeUp 0.9s ease both;
-}
-
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(30px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-.hero__badge {
-  display: inline-block;
-  background: rgba(232,153,74,0.15);
-  border: 1px solid rgba(232,153,74,0.35);
-  color: var(--c-amber);
-  font-family: var(--ff-body);
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  padding: 6px 18px;
-  border-radius: 100px;
-  margin-bottom: 32px;
-}
-
-.hero__title {
-  font-family: var(--ff-display);
-  font-size: clamp(64px, 13vw, 128px);
-  font-weight: 900;
-  line-height: 0.95;
-  letter-spacing: -0.02em;
-  color: var(--c-cream);
-  margin-bottom: 28px;
-}
-
-.hero__title--thin {
-  font-weight: 400;
-  font-style: italic;
-  color: var(--c-cream-dim);
-}
-
-.hero__title--accent {
-  color: var(--c-amber);
-  -webkit-text-stroke: 1px var(--c-amber);
-}
-
-.hero__sub {
-  font-size: 18px;
-  font-weight: 300;
-  color: var(--c-cream-dim);
-  letter-spacing: 0.04em;
-  margin-bottom: 40px;
-}
-
-.hero__cta-group {
-  display: flex;
-  gap: 16px;
-  justify-content: center;
-  flex-wrap: wrap;
-}
-
-.hero__scroll-hint {
-  position: absolute;
-  bottom: 32px;
-  left: 50%;
-  transform: translateX(-50%);
-  color: var(--c-amber);
-  font-size: 22px;
-  animation: bounce 2s infinite;
-}
-
-@keyframes bounce {
-  0%, 100% { transform: translateX(-50%) translateY(0); }
-  50%       { transform: translateX(-50%) translateY(8px); }
-}
-
-/* ── BUTTONS ── */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--ff-body);
-  font-size: 15px;
-  font-weight: 500;
-  letter-spacing: 0.03em;
-  padding: 14px 28px;
-  border-radius: var(--radius-md);
-  border: 2px solid transparent;
-  cursor: pointer;
-  transition: all 0.22s ease;
-  white-space: nowrap;
-}
-
-.btn--primary {
-  background: var(--c-amber);
-  color: #0f0e0c;
-  border-color: var(--c-amber);
-}
-.btn--primary:hover {
-  background: var(--c-amber-lt);
-  border-color: var(--c-amber-lt);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(232,153,74,0.35);
-}
-
-.btn--outline {
-  background: transparent;
-  color: var(--c-cream);
-  border-color: rgba(240,234,216,0.3);
-}
-.btn--outline:hover {
-  background: rgba(240,234,216,0.06);
-  border-color: var(--c-cream);
-  transform: translateY(-2px);
-}
-
-.btn--lg { padding: 18px 36px; font-size: 16px; }
-
-/* ── CONTACT STRIP ── */
-.contact-strip {
-  background: var(--c-surface);
-  border-top: 1px solid var(--c-border);
-  border-bottom: 1px solid var(--c-border);
-  padding: 56px 24px;
-}
-
-.contact-strip__inner {
-  max-width: var(--max-w-wide);
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 32px;
-}
-
-.contact-card {
-  display: flex;
-  gap: 20px;
-  align-items: flex-start;
-  padding: 28px;
-  background: var(--c-surface2);
-  border: 1px solid var(--c-border);
-  border-radius: var(--radius-md);
-  transition: border-color 0.22s ease, transform 0.22s ease;
-}
-.contact-card:hover {
-  border-color: rgba(232,153,74,0.4);
-  transform: translateY(-4px);
-}
-
-.contact-card__icon { font-size: 28px; line-height: 1; flex-shrink: 0; margin-top: 2px; }
-.contact-card__body { display: flex; flex-direction: column; gap: 4px; }
-
-.contact-card__label {
-  font-size: 11px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--c-amber);
-  font-weight: 500;
-}
-
-.contact-card__value {
-  font-family: var(--ff-display);
-  font-size: 16px;
-  font-weight: 700;
-  color: var(--c-cream);
-  line-height: 1.3;
-}
-
-a.contact-card__value:hover { color: var(--c-amber); }
-
-.contact-card__note { font-size: 13px; color: var(--c-cream-dim); font-weight: 300; }
-
-/* ── TRUST BAR ── */
-.trust-bar {
-  background: var(--c-amber);
-  color: #0f0e0c;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 8px 24px;
-  padding: 16px 24px;
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.trust-bar__dot {
-  width: 5px; height: 5px;
-  background: rgba(15,14,12,0.35);
-  border-radius: 50%;
-  display: inline-block;
-  flex-shrink: 0;
-}
-
-/* ── MAIN CONTENT ── */
-.content { padding: 80px 24px 120px; }
-.content__inner { max-width: var(--max-w); margin: 0 auto; }
-
-/* ── ARTICLE ── */
-.article__kicker {
-  font-size: 12px;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--c-amber);
-  font-weight: 500;
-  margin-bottom: 16px;
-}
-
-.article__title {
-  font-family: var(--ff-display);
-  font-size: clamp(32px, 5vw, 54px);
-  font-weight: 900;
-  line-height: 1.1;
-  color: var(--c-cream);
-  margin-bottom: 48px;
-  letter-spacing: -0.02em;
-}
-
-.article p {
-  margin-bottom: 28px;
-  color: #c8c1ac;
-  font-size: 17px;
-  line-height: 1.9;
-  font-weight: 300;
-}
-
-.article p strong { color: var(--c-cream); font-weight: 600; }
-
-.article__h3 {
-  font-family: var(--ff-display);
-  font-size: clamp(20px, 3vw, 28px);
-  font-weight: 700;
-  color: var(--c-cream);
-  margin: 60px 0 20px;
-  letter-spacing: -0.01em;
-  padding-left: 20px;
-  border-left: 3px solid var(--c-amber);
-}
-
-.article > p:first-of-type::first-letter {
-  font-family: var(--ff-display);
-  font-size: 74px;
-  font-weight: 900;
-  color: var(--c-amber);
-  float: left;
-  line-height: 0.78;
-  margin: 6px 12px 0 0;
-}
-
-.inline-link {
-  color: var(--c-amber);
-  border-bottom: 1px solid rgba(232,153,74,0.4);
-  transition: border-color 0.2s ease, color 0.2s ease;
-}
-.inline-link:hover { color: var(--c-amber-lt); border-color: var(--c-amber-lt); }
-
-/* ── CTA BLOCK ── */
-.cta-block {
-  margin-top: 72px;
-  background: linear-gradient(135deg, var(--c-surface2) 0%, rgba(232,153,74,0.08) 100%);
-  border: 1px solid rgba(232,153,74,0.25);
-  border-radius: var(--radius-lg);
-  padding: 56px 48px;
-  text-align: center;
-}
-
-.cta-block__title {
-  font-family: var(--ff-display);
-  font-size: clamp(24px, 4vw, 36px);
-  font-weight: 900;
-  color: var(--c-cream);
-  margin-bottom: 16px;
-  letter-spacing: -0.01em;
-}
-
-.cta-block__text {
-  color: var(--c-cream-dim);
-  font-size: 16px;
-  margin-bottom: 36px;
-  max-width: 540px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.cta-block__btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
-
-::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: var(--c-bg); }
-::-webkit-scrollbar-thumb { background: var(--c-border); border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: var(--c-amber); }
-
-::selection { background: rgba(232,153,74,0.3); color: var(--c-cream); }
-
-@media (max-width: 768px) {
-  .hero { padding: 60px 20px 80px; }
-  .contact-strip__inner { grid-template-columns: 1fr; gap: 16px; }
-  .contact-card { padding: 22px 18px; }
-  .trust-bar { font-size: 11px; gap: 6px 16px; }
-  .trust-bar__dot { display: none; }
-  .content { padding: 56px 20px 80px; }
-  .cta-block { padding: 40px 24px; }
-  .article > p:first-of-type::first-letter { font-size: 54px; }
-  .hero__cta-group { flex-direction: column; align-items: center; }
-}
-
-@media (max-width: 480px) {
-  .hero__title { font-size: 56px; }
-  .btn { width: 100%; justify-content: center; }
-  .cta-block__btns { flex-direction: column; align-items: stretch; }
-}`;
-
-const HTML = `<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="One Repair Solutions – Local restaurant & commercial espresso machine repair near me in Los Angeles & Orange County. 24/7 emergency service. Call (213) 727-3001." />
+  <meta name="keywords" content="espresso machine repair near me, restaurant equipment repair, commercial appliance repair Los Angeles, Orange County equipment repair" />
   <title>One Repair Solutions | Commercial & Espresso Machine Repair – Los Angeles</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/style.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --c-bg:        #0f0e0c;
+      --c-surface:   #1a1916;
+      --c-surface2:  #252320;
+      --c-border:    #2e2c28;
+      --c-amber:     #e8994a;
+      --c-amber-lt:  #f5ba79;
+      --c-cream:     #f0ead8;
+      --c-cream-dim: #b8b09a;
+      --ff-display: 'Playfair Display', Georgia, serif;
+      --ff-body:    'DM Sans', sans-serif;
+      --radius-md: 12px;
+      --radius-lg: 20px;
+      --max-w: 900px;
+      --max-w-wide: 1200px;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--c-bg);
+      color: var(--c-cream);
+      font-family: var(--ff-body);
+      font-weight: 300;
+      font-size: 17px;
+      line-height: 1.85;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--c-bg); }
+    ::-webkit-scrollbar-thumb { background: var(--c-border); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--c-amber); }
+    ::selection { background: rgba(232,153,74,0.3); color: var(--c-cream); }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 120% 80% at 70% 30%, rgba(232,153,74,0.13) 0%, transparent 60%),
+        radial-gradient(ellipse 80% 60% at 10% 80%, rgba(217,79,59,0.09) 0%, transparent 50%),
+        var(--c-bg);
+      padding: 80px 24px;
+    }
+    .hero__noise {
+      position: absolute; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      background-size: 200px; pointer-events: none; opacity: 0.5;
+    }
+    .hero__inner {
+      position: relative; z-index: 1; text-align: center; max-width: 680px;
+      animation: fadeUp 0.9s ease both;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .hero__badge {
+      display: inline-block;
+      background: rgba(232,153,74,0.15);
+      border: 1px solid rgba(232,153,74,0.35);
+      color: var(--c-amber);
+      font-size: 12px; font-weight: 500;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      padding: 6px 20px; border-radius: 100px; margin-bottom: 32px;
+    }
+    .hero__title {
+      font-family: var(--ff-display);
+      font-size: clamp(60px, 13vw, 128px);
+      font-weight: 900; line-height: 0.95;
+      letter-spacing: -0.02em; color: var(--c-cream); margin-bottom: 28px;
+    }
+    .hero__title--thin { font-weight: 400; font-style: italic; color: var(--c-cream-dim); }
+    .hero__title--accent { color: var(--c-amber); -webkit-text-stroke: 1px var(--c-amber); }
+    .hero__sub { font-size: 18px; font-weight: 300; color: var(--c-cream-dim); letter-spacing: 0.04em; margin-bottom: 42px; }
+    .hero__cta-group { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .hero__scroll-hint {
+      position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
+      color: var(--c-amber); font-size: 22px; animation: bounce 2s infinite;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50%       { transform: translateX(-50%) translateY(9px); }
+    }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--ff-body); font-size: 15px; font-weight: 500;
+      letter-spacing: 0.03em; padding: 14px 28px;
+      border-radius: var(--radius-md); border: 2px solid transparent;
+      cursor: pointer; transition: all 0.22s ease; white-space: nowrap;
+    }
+    .btn--primary { background: var(--c-amber); color: #0f0e0c; border-color: var(--c-amber); }
+    .btn--primary:hover {
+      background: var(--c-amber-lt); border-color: var(--c-amber-lt);
+      transform: translateY(-2px); box-shadow: 0 8px 26px rgba(232,153,74,0.38);
+    }
+    .btn--outline { background: transparent; color: var(--c-cream); border-color: rgba(240,234,216,0.3); }
+    .btn--outline:hover { background: rgba(240,234,216,0.06); border-color: var(--c-cream); transform: translateY(-2px); }
+    .btn--lg { padding: 18px 38px; font-size: 16px; }
+
+    /* CONTACT STRIP */
+    .contact-strip {
+      background: var(--c-surface);
+      border-top: 1px solid var(--c-border); border-bottom: 1px solid var(--c-border);
+      padding: 56px 24px;
+    }
+    .contact-strip__inner {
+      max-width: var(--max-w-wide); margin: 0 auto;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px;
+    }
+    .contact-card {
+      display: flex; gap: 18px; align-items: flex-start;
+      padding: 28px 24px; background: var(--c-surface2);
+      border: 1px solid var(--c-border); border-radius: var(--radius-md);
+      transition: border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .contact-card:hover {
+      border-color: rgba(232,153,74,0.45);
+      transform: translateY(-5px); box-shadow: 0 12px 32px rgba(0,0,0,0.35);
+    }
+    .contact-card__icon { font-size: 28px; line-height: 1; flex-shrink: 0; margin-top: 3px; }
+    .contact-card__body { display: flex; flex-direction: column; gap: 5px; }
+    .contact-card__label {
+      font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--c-amber); font-weight: 600;
+    }
+    .contact-card__value {
+      font-family: var(--ff-display); font-size: 16px;
+      font-weight: 700; color: var(--c-cream); line-height: 1.3;
+    }
+    a.contact-card__value:hover { color: var(--c-amber); }
+    .contact-card__note { font-size: 13px; color: var(--c-cream-dim); font-weight: 300; }
+
+    /* TRUST BAR */
+    .trust-bar {
+      background: var(--c-amber); color: #0f0e0c;
+      display: flex; align-items: center; justify-content: center;
+      flex-wrap: wrap; gap: 8px 28px; padding: 16px 24px;
+      font-size: 13px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase;
+    }
+    .trust-bar__dot { width: 5px; height: 5px; background: rgba(15,14,12,0.3); border-radius: 50%; flex-shrink: 0; }
+
+    /* CONTENT */
+    .content { padding: 88px 24px 120px; }
+    .content__inner { max-width: var(--max-w); margin: 0 auto; }
+
+    .article__kicker {
+      font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--c-amber); font-weight: 600; margin-bottom: 16px;
+    }
+    .article__title {
+      font-family: var(--ff-display);
+      font-size: clamp(30px, 5vw, 52px);
+      font-weight: 900; line-height: 1.1; color: var(--c-cream);
+      margin-bottom: 52px; letter-spacing: -0.02em;
+    }
+    .article p { margin-bottom: 30px; color: #c8c1ac; font-size: 17px; line-height: 1.95; font-weight: 300; }
+    .article p strong { color: var(--c-cream); font-weight: 600; }
+    .article__h3 {
+      font-family: var(--ff-display);
+      font-size: clamp(20px, 3vw, 28px);
+      font-weight: 700; color: var(--c-cream);
+      margin: 64px 0 22px; letter-spacing: -0.01em;
+      padding-left: 20px; border-left: 3px solid var(--c-amber);
+    }
+    .article > p:first-of-type::first-letter {
+      font-family: var(--ff-display); font-size: 76px; font-weight: 900;
+      color: var(--c-amber); float: left; line-height: 0.78; margin: 6px 14px 0 0;
+    }
+    .inline-link {
+      color: var(--c-amber); border-bottom: 1px solid rgba(232,153,74,0.4);
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .inline-link:hover { color: var(--c-amber-lt); border-color: var(--c-amber-lt); }
+
+    /* CTA BLOCK */
+    .cta-block {
+      margin-top: 80px;
+      background: linear-gradient(135deg, var(--c-surface2) 0%, rgba(232,153,74,0.09) 100%);
+      border: 1px solid rgba(232,153,74,0.28); border-radius: var(--radius-lg);
+      padding: 60px 48px; text-align: center;
+    }
+    .cta-block__title {
+      font-family: var(--ff-display); font-size: clamp(24px, 4vw, 38px);
+      font-weight: 900; color: var(--c-cream); margin-bottom: 16px; letter-spacing: -0.01em;
+    }
+    .cta-block__text {
+      color: var(--c-cream-dim); font-size: 16px; margin-bottom: 38px;
+      max-width: 540px; margin-left: auto; margin-right: auto;
+    }
+    .cta-block__btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .hero { padding: 60px 20px 80px; }
+      .hero__cta-group { flex-direction: column; align-items: center; }
+      .contact-strip__inner { grid-template-columns: 1fr; gap: 16px; }
+      .contact-card { padding: 20px 16px; }
+      .trust-bar { font-size: 11px; gap: 6px 16px; }
+      .trust-bar__dot { display: none; }
+      .content { padding: 56px 20px 80px; }
+      .cta-block { padding: 40px 24px; }
+      .article > p:first-of-type::first-letter { font-size: 56px; }
+    }
+    @media (max-width: 480px) {
+      .hero__title { font-size: 52px; }
+      .btn { width: 100%; justify-content: center; }
+      .cta-block__btns { flex-direction: column; align-items: stretch; }
+    }
+  </style>
 </head>
 <body>
 
@@ -415,17 +240,17 @@ const HTML = `<!DOCTYPE html>
       </h1>
       <p class="hero__sub">Local technicians. Real people. Right fixes.</p>
       <div class="hero__cta-group">
-        <a href="tel:2137273001" class="btn btn--primary">&#128222; (213) 727-3001</a>
+        <a href="tel:2137273001" class="btn btn--primary">📞 (213) 727-3001</a>
         <a href="https://www.onerepairsolutions.com/" target="_blank" rel="noopener" class="btn btn--outline">Visit Our Website</a>
       </div>
     </div>
-    <div class="hero__scroll-hint">&#8595;</div>
+    <div class="hero__scroll-hint">↓</div>
   </section>
 
   <section class="contact-strip">
     <div class="contact-strip__inner">
       <div class="contact-card">
-        <div class="contact-card__icon">&#128222;</div>
+        <div class="contact-card__icon">📞</div>
         <div class="contact-card__body">
           <span class="contact-card__label">24/7 Emergency Hotline</span>
           <a href="tel:2137273001" class="contact-card__value">(213) 727-3001</a>
@@ -433,7 +258,7 @@ const HTML = `<!DOCTYPE html>
         </div>
       </div>
       <div class="contact-card">
-        <div class="contact-card__icon">&#128336;</div>
+        <div class="contact-card__icon">🕐</div>
         <div class="contact-card__body">
           <span class="contact-card__label">Business Hours</span>
           <span class="contact-card__value">Mon–Sun: 8 AM – 8 PM</span>
@@ -441,7 +266,7 @@ const HTML = `<!DOCTYPE html>
         </div>
       </div>
       <div class="contact-card">
-        <div class="contact-card__icon">&#9993;&#65039;</div>
+        <div class="contact-card__icon">✉️</div>
         <div class="contact-card__body">
           <span class="contact-card__label">Email Us</span>
           <a href="mailto:max@onerepairsolutions.com" class="contact-card__value">max@onerepairsolutions.com</a>
@@ -449,7 +274,7 @@ const HTML = `<!DOCTYPE html>
         </div>
       </div>
       <div class="contact-card">
-        <div class="contact-card__icon">&#128205;</div>
+        <div class="contact-card__icon">📍</div>
         <div class="contact-card__body">
           <span class="contact-card__label">Service Area</span>
           <span class="contact-card__value">Los Angeles &amp; Orange County</span>
@@ -460,18 +285,19 @@ const HTML = `<!DOCTYPE html>
   </section>
 
   <div class="trust-bar">
-    <span>&#10004; Factory-Authorized Service</span>
+    <span>✔ Factory-Authorized Service</span>
     <span class="trust-bar__dot"></span>
-    <span>&#10004; Genuine OEM Parts</span>
+    <span>✔ Genuine OEM Parts</span>
     <span class="trust-bar__dot"></span>
-    <span>&#10004; 100+ Satisfied Customers</span>
+    <span>✔ 100+ Satisfied Customers</span>
     <span class="trust-bar__dot"></span>
-    <span>&#10004; Licensed &amp; Insured</span>
+    <span>✔ Licensed &amp; Insured</span>
   </div>
 
   <main class="content">
     <div class="content__inner">
       <article class="article">
+
         <div class="article__kicker">About One Repair Solutions</div>
         <h2 class="article__title">Why Los Angeles Restaurants Trust ORS for Every Repair</h2>
 
@@ -485,7 +311,7 @@ const HTML = `<!DOCTYPE html>
 
         <p>Being local also means accountability. When a national chain fails you, there is no one to call back except another call center. When ORS falls short of your expectations — and we aim to ensure that never happens — you have a direct line to the same technician who did the work and a company that genuinely values its reputation in the community it serves. That kind of accountability is not a marketing line; it is the natural result of building a business in a city you care about and plan to serve for years to come.</p>
 
-        <h3 class="article__h3">The #1 Search: Espresso Machine Repair Near Me</h3>
+        <h3 class="article__h3">The #1 Search That Brings Café Owners to Us: Espresso Machine Repair Near Me</h3>
 
         <p>If you have ever typed <strong>espresso machine repair near me</strong> into a search engine at 7 AM with a broken La Marzocco or a temperamental Nuova Simonelli refusing to build pressure, you know the urgency behind that search. An espresso machine is not merely a piece of equipment — for a café, it is the centerpiece of the entire revenue model. One Repair Solutions specializes in exactly this type of high-stakes, time-sensitive commercial espresso repair, and we have the training, parts inventory, and response time to back that up.</p>
 
@@ -493,23 +319,23 @@ const HTML = `<!DOCTYPE html>
 
         <p>Common espresso machine issues we resolve include no steam pressure, inconsistent shot extraction, leaking group heads, malfunctioning solenoid valves, faulty heating elements, scale buildup causing poor temperature stability, pump failures, and electronic control board errors. If your machine is displaying an error code you have never seen before or behaving in a way that a quick descale did not fix, that is the moment to call our emergency hotline and get a trained eye on it before the problem compounds.</p>
 
-        <h3 class="article__h3">Commercial Restaurant Equipment: The Full Scope</h3>
+        <h3 class="article__h3">Commercial Restaurant Equipment: The Full Scope of What We Fix</h3>
 
         <p>While searching for <strong>espresso machine repair near me</strong> is how many café owners first discover us, One Repair Solutions serves the full spectrum of commercial kitchen and restaurant equipment. Restaurants run on dozens of interdependent machines — every one of which can fail at the worst possible moment. We have built our team and our parts inventory to handle the breadth of what modern food service operations depend on.</p>
 
         <p>Commercial refrigeration units — whether reach-in coolers, walk-in freezers, or under-counter prep fridges — require careful diagnosis when they begin cycling incorrectly, failing to hold temperature, or accumulating ice in unusual places. A failed refrigeration unit is not just an inconvenience; it is a health code violation waiting to happen and a potential loss of thousands of dollars in product. Our refrigeration technicians carry common compressor parts and refrigerant supplies, and follow EPA-compliant procedures for all refrigerant handling.</p>
 
-        <p>Commercial ovens and ranges, whether gas or electric, convection or standard deck, are the workhorses of any kitchen. Igniter failures, thermostat drift, door seal degradation, and pilot light problems are among the most common issues — and they affect food quality and energy efficiency long before they cause a full breakdown. We service and repair commercial ovens from the most widely used manufacturers, restoring accurate temperature control and safe operation so your chefs can work with confidence. Dishwashers, ice machines, commercial fryers, steam tables, and prep equipment all fall within our service remit.</p>
+        <p>Commercial ovens and ranges, whether gas or electric, convection or standard deck, are the workhorses of any kitchen. Igniter failures, thermostat drift, door seal degradation, and pilot light problems are among the most common issues — and they affect food quality and energy efficiency long before they cause a full breakdown. We service and repair commercial ovens from the most widely used manufacturers, restoring accurate temperature control and safe operation so your chefs can work with confidence. Dishwashers, ice machines, commercial fryers, steam tables, and prep equipment all fall within our service remit. The goal is always the same: minimize downtime, use genuine OEM parts, and complete the job to factory standards so the fix lasts.</p>
 
         <h3 class="article__h3">24/7 Emergency Service: Because Kitchens Don't Keep Business Hours</h3>
 
         <p>Restaurant equipment has a particular talent for failing outside of normal business hours. The freezer alarm goes off at midnight. The espresso machine chokes on a Saturday morning when your weekend brunch crowd is already queued around the block. The oven dies on a Friday evening in the middle of dinner service. These are not hypotheticals — they are the daily realities of food service operations, and they are exactly why One Repair Solutions maintains a 24/7 emergency hotline staffed by real technicians.</p>
 
-        <p>When you call <strong>(213) 727-3001</strong> at 2 AM, you do not get a voicemail asking you to leave a message for business hours. You get a trained professional who can walk you through immediate mitigation steps, assess the urgency of your situation, and dispatch a technician when the situation demands it. Our business hours run Monday through Sunday, 8:00 AM to 8:00 PM, for scheduled maintenance and non-emergency repairs. Emergency service is available at any hour.</p>
+        <p>When you call <strong>(213) 727-3001</strong> at 2 AM, you do not get a voicemail asking you to leave a message for business hours. You get a trained professional who can walk you through immediate mitigation steps, assess the urgency of your situation, and dispatch a technician when the situation demands it. We believe emergency response is not a premium add-on service — it is a basic component of what a commercial equipment repair partner should provide. Our business hours run Monday through Sunday, 8:00 AM to 8:00 PM for scheduled maintenance and non-emergency repairs. Emergency service is available at any hour, any day of the year.</p>
 
         <h3 class="article__h3">Genuine OEM Parts: The Detail That Separates Good Repairs from Great Ones</h3>
 
-        <p>There is a persistent temptation in the repair industry to use aftermarket or generic replacement parts — they are cheaper, they are widely available, and in the short term, they often work. But for commercial equipment that runs for hours every day under demanding conditions, the difference between a genuine OEM part and a third-party substitute shows up over time in ways that cost you money: shorter service intervals, secondary failures, and in some cases voided manufacturer warranties.</p>
+        <p>There is a persistent temptation in the repair industry to use aftermarket or generic replacement parts — they are cheaper, they are widely available, and in the short term they often work. But for commercial equipment that runs for hours every day under demanding conditions, the difference between a genuine OEM part and a third-party substitute shows up over time in ways that cost you money: shorter service intervals, secondary failures, and in some cases voided manufacturer warranties.</p>
 
         <p>One Repair Solutions uses genuine OEM (Original Equipment Manufacturer) parts as our default standard, not as a premium option. When you are looking for an <a href="https://www.onerepairsolutions.com/" target="_blank" rel="noopener" class="inline-link">espresso machine repair service near you</a> that will actually fix the problem rather than patch it temporarily, the use of authentic replacement parts is one of the most important differentiators to ask about. Our factory-authorized service status means we are trained and certified by manufacturers to perform repairs to their exacting standards — protecting your equipment's long-term performance, warranty compliance, and your own peace of mind.</p>
 
@@ -517,17 +343,17 @@ const HTML = `<!DOCTYPE html>
 
         <p>Our service area covers Los Angeles and Orange County — two of the most vibrant, competitive, and demanding food service markets in the country. From the dense café culture of Silver Lake and Echo Park to the bustling restaurant rows of downtown LA, from the family-owned eateries of the San Gabriel Valley to the hotel kitchens and resort properties of coastal Orange County, ORS technicians are on the road every day keeping commercial kitchens operational.</p>
 
-        <p>Same-day service is available for urgent situations, and our technicians are dispatched from locations throughout the service area to minimize travel time. We understand that every hour of downtime has a direct financial cost — lost revenue, stressed staff, disappointed customers — so we work to get you a technician as quickly as humanly possible. When you visit <a href="https://www.onerepairsolutions.com/" target="_blank" rel="noopener" class="inline-link">onerepairsolutions.com</a>, you will find a team that is straightforward about availability, transparent about pricing, and committed to solving your problem on the first visit.</p>
+        <p>Same-day service is available for urgent situations, and our technicians are dispatched from locations throughout the service area to minimize travel time. We understand that every hour of downtime has a direct financial cost — lost revenue, stressed staff, disappointed customers — so we work to get you a technician as quickly as humanly possible. When you visit <a href="https://www.onerepairsolutions.com/" target="_blank" rel="noopener" class="inline-link">onerepairsolutions.com</a> or call our hotline, you will find a team that is straightforward about availability, transparent about pricing, and committed to solving your problem on the first visit.</p>
 
         <h3 class="article__h3">100+ Satisfied Customers and a Reputation Built on Results</h3>
 
         <p>More than one hundred commercial kitchen operators in Los Angeles and Orange County have trusted One Repair Solutions with their equipment and their businesses — and have chosen to come back. The repeat business we earn from restaurant owners, café operators, hotel kitchen managers, and food service professionals reflects not just competent technical work but a service experience that makes a difficult situation easier to navigate.</p>
 
-        <p>The feedback we consistently receive focuses on three things: communication, speed, and reliability. Customers tell us they appreciate knowing exactly when a technician is arriving, that the diagnosis is explained in plain language rather than jargon, and that the repair actually holds up over time. These are the basic standards of professional service that, unfortunately, are not universal in the industry. At ORS, they are the baseline from which every job begins.</p>
+        <p>The feedback we consistently receive focuses on three things: communication, speed, and reliability. Customers tell us they appreciate knowing exactly when a technician is arriving, that the diagnosis is explained in plain language rather than jargon, and that the repair actually holds up over time. These are not dramatic expectations — they are the basic standards of professional service that, unfortunately, are not universal in the industry. At ORS, they are the baseline from which every job begins.</p>
 
         <h3 class="article__h3">How to Reach One Repair Solutions</h3>
 
-        <p>Getting in touch with us is simple, because we believe the process of getting your equipment repaired should not add stress to an already stressful situation. You can call our emergency hotline directly at <strong>(213) 727-3001</strong> for immediate assistance at any hour. For quotes, scheduling, and non-urgent inquiries, email us at <a href="mailto:max@onerepairsolutions.com" class="inline-link">max@onerepairsolutions.com</a> — we respond within two hours during business hours and as quickly as possible outside them. You can also submit a service request online at <a href="https://www.onerepairsolutions.com/" target="_blank" rel="noopener" class="inline-link">www.onerepairsolutions.com</a>.</p>
+        <p>Getting in touch with us is simple, because we believe the process of getting your equipment repaired should not add stress to an already stressful situation. You can call our emergency hotline directly at <strong>(213) 727-3001</strong> for immediate assistance at any hour. For quotes, scheduling, and non-urgent inquiries, you can email us at <a href="mailto:max@onerepairsolutions.com" class="inline-link">max@onerepairsolutions.com</a> — we respond within two hours during business hours and as quickly as possible outside them. You can also learn more about our full range of services and submit a service request online at <a href="https://www.onerepairsolutions.com/" target="_blank" rel="noopener" class="inline-link">www.onerepairsolutions.com</a>.</p>
 
         <h3 class="article__h3">The ORS Promise: A Real Person, a Real Fix, Every Time</h3>
 
@@ -539,8 +365,8 @@ const HTML = `<!DOCTYPE html>
           <h3 class="cta-block__title">Ready to Get Your Equipment Running Again?</h3>
           <p class="cta-block__text">Call our 24/7 emergency hotline or visit our website to schedule service today. Same-day availability across Los Angeles &amp; Orange County.</p>
           <div class="cta-block__btns">
-            <a href="tel:2137273001" class="btn btn--primary btn--lg">&#128222; Call (213) 727-3001</a>
-            <a href="https://www.onerepairsolutions.com/" target="_blank" rel="noopener" class="btn btn--outline btn--lg">Schedule Online &rarr;</a>
+            <a href="tel:2137273001" class="btn btn--primary btn--lg">📞 Call (213) 727-3001</a>
+            <a href="https://www.onerepairsolutions.com/" target="_blank" rel="noopener" class="btn btn--outline btn--lg">Schedule Online →</a>
           </div>
         </div>
 
@@ -549,31 +375,4 @@ const HTML = `<!DOCTYPE html>
   </main>
 
 </body>
-</html>`;
-
-export default {
-  async fetch(request, env, ctx) {
-    const url = new URL(request.url);
-    console.info({ message: 'ORS Worker received a request!', path: url.pathname });
-
-    // ── Route: /style.css ──────────────────────────────────
-    if (url.pathname === '/style.css') {
-      return new Response(CSS, {
-        status: 200,
-        headers: {
-          'Content-Type': 'text/css; charset=utf-8',
-          'Cache-Control': 'public, max-age=3600',
-        },
-      });
-    }
-
-    // ── Route: / or /index.html (catch-all) ───────────────
-    return new Response(HTML, {
-      status: 200,
-      headers: {
-        'Content-Type': 'text/html; charset=utf-8',
-        'Cache-Control': 'public, max-age=3600',
-      },
-    });
-  },
-};
+</html>
